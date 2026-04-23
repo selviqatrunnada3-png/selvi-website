@@ -1,0 +1,28 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const cartBadge = document.getElementById('cart-badge');
+    const addButtons = document.querySelectorAll('.btn-add');
+    const categoryButtons = document.querySelectorAll('.btn-category');
+    let count = 0;
+
+    // Tambah ke keranjang
+    addButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            count++;
+            cartBadge.innerText = count;
+            
+            // Efek visual klik
+            button.innerText = "BERHASIL!";
+            setTimeout(() => {
+                button.innerText = "TAMBAHKAN KE KERANJANG";
+            }, 1000);
+        });
+    });
+
+    // Pilih kategori
+    categoryButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            categoryButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+});
